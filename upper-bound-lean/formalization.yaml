@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound 383/20 for Three-Color Diagonal Ramsey Numbers"
+  description: >-
+    Lean 4.36.0 + Mathlib v4.36.0 formalization of R(k, k, k) <= floor((383 / 20) ^ k)
+    for all sufficiently large k (teorth/optimizationproblems constant C_{17c}).
+  authors:
+    - "G. Du"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D10"
+    - "05C55"
+
+sources:
+  - title: "Optimization Problems: Constant C_{17c} (Three-Colour Diagonal Ramsey Numbers)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/17c.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/17c.md"
+    relationship: "background"
+    note: >-
+      Problem catalog entry defining C_{17c} := lim_{k -> infty} R(k, k, k) ^ (1 / k)
+      and tracking upper bounds, including 19.19 (marked *) and the registered
+      118 / 5 = 23.6 entry (PALOMAR-2026-12-22-000125 v1).
+  - title: "Multicolor Ramsey bounds by simultaneous common neighborhoods"
+    authors:
+      - "Thomas Shanahan"
+    id: "doi:10.5281/zenodo.25576159"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25576159"
+    relationship: "adapts"
+    note: >-
+      Adapts the simultaneous common-neighborhood stacked-profile framework
+      (2026; reported H_3 = 2.9539, e^{H_3} ≈ 19.1806, listed as 19.19* in the
+      catalog) and certifies a smaller log-rate H_3 = 2.9522 (e^{H_3} ≈ 19.1480
+      < 383 / 20 = 19.15) in Lean 4.36.0.
+    author_endorsement: "not-contacted"
+  - title: "Upper bounds for multicolour Ramsey numbers"
+    authors:
+      - "Paul Balister"
+      - "Bela Bollobas"
+      - "Marcelo Campos"
+      - "Simon Griffiths"
+      - "Eoin Hurley"
+      - "Robert Morris"
+      - "Julian Sahasrabudhe"
+      - "Marius Tiba"
+    id: "doi:10.1090/jams/1069"
+    type: "paper"
+    location: "https://doi.org/10.1090/jams/1069"
+    relationship: "background"
+    note: "First exponential improvement over 27^k for three-color diagonal Ramsey numbers (JAMS 39, 2026)."
+    author_endorsement: "not-contacted"
+  - title: "Reading books with weights improves Ramsey upper bounds"
+    authors:
+      - "Jaehoon Kim"
+      - "Hong Liu"
+    id: "https://arxiv.org/abs/2612.22375v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.22375v1"
+    relationship: "background"
+    note: "Weighted book induction framework yielding R(k, k, k) <= 24.24^k (December 2026)."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-22-000125"
+    relationship: "independent"
+    note: >-
+      Independent Lean 4.35.0 formalization by T. Tanaka establishing the looser
+      eventual bound R(k, k, k) <= floor((118 / 5) ^ k) (23.6^k).
+
+status:
+  scope: >-
+    Formalizes ThreeColorDiagonalRamsey.three_color_diagonal_ramsey in Solution.lean;
+    Challenge.lean retains one placeholder sorry for Comparator checking.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ThreeColorDiagonalRamsey.three_color_diagonal_ramsey"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Assisted Lean 4.36.0 formalization and exact rational certificate formatting.
+
+fidelity:
+  divergences: >-
+    The target theorem proves that there exists K : Nat such that for all k >= K
+    and n >= floor((383 / 20 : Real) ^ k), every symmetric 3-coloring of K_n has a
+    monochromatic k-clique. This directly implies limsup_{k -> infty} R(k, k, k) ^ (1 / k)
+    <= 383 / 20 = 19.15, whereas the existence of the limit C_{17c} remains open.
+    No explicit threshold K is extracted, and off-diagonal or r >= 4 bounds are
+    outside the scope of this package.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Unreviewed. Author self-check compared the target statement with constants/17c.md.
